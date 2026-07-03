@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRC · Propuesta Junta Directiva 2026–27</title>
+<style>
+  :root{
+    --black: #111111;
+    --dark-bg: #1A1A1A;
+    --dark-bg-2: #222222;
+    --white: #FFFFFF;
+    --yellow: #FBD43B;
+    --yellow-soft: #FEF3B4;
+    --yellow-line: #E8C22A;
+    --card-light: #F5F5F0;
+    --card-mid: #F2F2EE;
+    --red-alert: #D94040;
+    --green-balance: #1E6B3A;
+    --green-action: #007A3D;
+    --ink: #2B2B2B;
+    --muted: #757575;
+    --gt-tag: #007A3D;
+    --junta-tag: #111111;
+    --danger: #D94040;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--white);
+    color: var(--ink);
+    font-family: Calibri, Candara, "Segoe UI", Optima, Arial, sans-serif;
+    line-height: 1.5;
+    padding: 0 0 80px 0;
+  }
+  .topbar{
+    background: linear-gradient(180deg, var(--black) 0%, var(--dark-bg) 100%);
+    color: var(--white);
+    padding: 36px 28px 30px;
+    border-bottom: 4px solid var(--yellow);
+    position: relative;
+    overflow: hidden;
+  }
+  .topbar::after{
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--dark-bg-2);
+    z-index: 0;
+  }
+  .topbar-inner{ max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+  .eyebrow{
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: 11px;
+    color: var(--yellow);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1{
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 30px;
+    margin: 0 0 8px 0;
+    letter-spacing: .01em;
+    color: var(--white);
+  }
+  .subtitle{
+    color: #D8D8D3;
+    font-size: 14.5px;
+    max-width: 640px;
+  }
+  .principles{
+    display:flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .principle-chip{
+    background: rgba(251,212,59,0.10);
+    border: 1px solid rgba(251,212,59,0.35);
+    color: var(--yellow);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 28px 28px 0; }
+
+  .toolbar{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .you-field{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .you-field input{
+    border: 1px solid var(--yellow-line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    width: 160px;
+    background: var(--white);
+  }
+  .status{
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    min-width: 140px;
+    text-align: right;
+  }
+
+  .area-card{
+    background: var(--white);
+    border: 1px solid var(--card-mid);
+    border-top: 3px solid var(--yellow);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .area-head{
+    display:flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--card-mid);
+    background: var(--card-light);
+  }
+  .area-num{
+    font-family: Cambria, Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--black);
+    min-width: 30px;
+  }
+  .area-title-block{ flex: 1; }
+  .area-name-input{
+    font-family: Cambria, Georgia, serif;
+    font-weight: 700;
+    font-size: 18px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    color: var(--black);
+    padding: 2px 0;
+  }
+  .area-name-input:focus{ outline: 1px dashed var(--yellow-line); }
+  .remove-area-btn{
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 6px;
+    opacity: .55;
+  }
+  .remove-area-btn:hover{ opacity: 1; }
+
+  .area-body{ padding: 16px 20px 20px; }
+  .field-label{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .functions-box{
+    width: 100%;
+    border: 1px solid var(--card-mid);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 56px;
+    background: var(--white);
+  }
+  .functions-box:focus{ outline: none; border-color: var(--yellow-line); }
+
+  .candidates-section{ margin-top: 16px; }
+  .candidate-row{
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.6fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .candidate-row input, .candidate-row select{
+    border: 1px solid var(--card-mid);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--white);
+    width: 100%;
+  }
+  .candidate-row select{
+    color: var(--white);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .candidate-row select[data-tipo="Junta Directiva"]{ background: var(--junta-tag); border-color: var(--junta-tag); }
+  .candidate-row select[data-tipo="Grupo de Trabajo"]{ background: var(--gt-tag); border-color: var(--gt-tag); }
+  .remove-candidate-btn{
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 6px;
+  }
+  .remove-candidate-btn:hover{ color: var(--danger); }
+  .proposed-by{
+    font-size: 10.5px;
+    color: var(--muted);
+    grid-column: 1 / 2;
+    margin-top: -4px;
+    margin-bottom: 2px;
+  }
+
+  .add-candidate-btn{
+    background: var(--yellow-soft);
+    border: 1px dashed var(--yellow-line);
+    color: var(--black);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .add-candidate-btn:hover{ background: var(--yellow-line); }
+
+  .add-area-btn{
+    display:block;
+    width: 100%;
+    background: var(--black);
+    color: var(--yellow);
+    font-family: inherit;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .add-area-btn:hover{ background: var(--dark-bg); }
+
+  .footnote{
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .empty-candidates{
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px){
+    .candidate-row{ grid-template-columns: 1fr; }
+    .proposed-by{ grid-column: 1; }
+    .topbar{ padding: 26px 18px 22px; }
+    .wrap{ padding: 20px 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="eyebrow">CDE Torrelodones Rugby Club</div>
+    <h1>Propuesta de Junta Directiva 2026–27</h1>
+    <div class="subtitle">Documento vivo y compartido para lanzar ideas de áreas, funciones y candidatos. Cualquiera con el enlace puede añadir o editar. Cuantos más nombres propuestos, mejor.</div>
+    <div class="principles">
+      <span class="principle-chip">Áreas claras, un responsable por área</span>
+      <span class="principle-chip">Grupo de Trabajo con autonomía diaria</span>
+      <span class="principle-chip">Presupuesto y objetivos por área</span>
+      <span class="principle-chip">Rendición de cuentas a la Junta</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="you-field">
+      Tu nombre (para firmar propuestas):
+      <input type="text" id="yourName" placeholder="ej. Jesús">
+    </div>
+    <div class="status" id="statusEl">Cargando...</div>
+  </div>
+
+  <div id="areasContainer"></div>
+
+  <button class="add-area-btn" id="addAreaBtn">+ Añadir área de responsabilidad</button>
+
+  <div class="footnote">Los datos se guardan automáticamente y son visibles para todas las personas que abran este documento.</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDs3OveTbArTrIzNSPw_w2kAX9zZabYlCU",
+  authDomain: "trc-junta.firebaseapp.com",
+  projectId: "trc-junta",
+  storageBucket: "trc-junta.firebasestorage.app",
+  messagingSenderId: "306855470452",
+  appId: "1:306855470452:web:f3760f824ef32994503821"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const docRef = doc(db, "trc", "junta-2026");
+
+let state = null;
+let saveTimer = null;
+let suppressNextSnapshot = false;
+
+const defaultAreas = [
+  {
+    id: 'area-1',
+    name: '1. Escuela de Rugby',
+    functions: 'Gestión de categorías (M8–M12), formación de entrenadores, relación con familias y progresión deportiva.',
+    candidates: []
+  },
+  {
+    id: 'area-2',
+    name: '2. Rugby de Competición',
+    functions: 'Coordinación de equipos seniors/juveniles, logística de partidos, arbitrajes y rendimiento técnico.',
+    candidates: []
+  },
+  {
+    id: 'area-3',
+    name: '3. Vida social y participación',
+    functions: 'Organización de eventos (Fiesta Torresana), integración comunitaria y dinamización de socios.',
+    candidates: []
+  },
+  {
+    id: 'area-4',
+    name: '4. Institucional, instalaciones e ingresos',
+    functions: 'Relación con el Ayuntamiento, gestión del campo Antonio Martín, captación de patrocinadores y convenios.',
+    candidates: []
+  },
+  {
+    id: 'area-5',
+    name: '5. Equipación, tienda y material',
+    functions: 'Gestión de proveedores, inventario de material deportivo y venta de artículos del club.',
+    candidates: []
+  },
+  {
+    id: 'area-6',
+    name: '6. Administración y gestión económica',
+    functions: 'Contabilidad, tesorería, cobro de cuotas, control presupuestario y fiscalidad.',
+    candidates: []
+  },
+  {
+    id: 'area-7',
+    name: '7. Comunicación y marketing',
+    functions: 'Redes sociales, web, branding, publicidad y mantenimiento de imagen corporativa.',
+    candidates: []
+  }
+];
+
+function uid(prefix){
+  return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7);
+}
+
+function setStatus(text){
+  document.getElementById('statusEl').textContent = text;
+}
+
+async function loadState(){
+  try{
+    const snap = await getDoc(docRef);
+    if(snap.exists() && snap.data() && snap.data().payload){
+      state = JSON.parse(snap.data().payload);
+    } else {
+      state = { areas: defaultAreas, updatedAt: null };
+      await setDoc(docRef, { payload: JSON.stringify(state) });
+    }
+  } catch(e){
+    state = { areas: defaultAreas, updatedAt: null };
+    setStatus('Sin conexión a Firebase (revisa la configuración)');
+  }
+
+  const savedName = localStorage.getItem('trc-your-name');
+  if(savedName){
+    document.getElementById('yourName').value = savedName;
+  }
+
+  render();
+  setStatus('Cargado');
+
+  // Escucha cambios en tiempo real de otras personas
+  onSnapshot(docRef, (snap) => {
+    if(suppressNextSnapshot){
+      suppressNextSnapshot = false;
+      return;
+    }
+    if(snap.exists() && snap.data() && snap.data().payload){
+      // No pisar lo que alguien está escribiendo ahora mismo
+      const active = document.activeElement;
+      const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT');
+      if(!isTyping){
+        state = JSON.parse(snap.data().payload);
+        render();
+        setStatus('Actualizado por otra persona · ' + new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}));
+      }
+    }
+  });
+}
+
+function scheduleSave(){
+  setStatus('Guardando...');
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    state.updatedAt = new Date().toISOString();
+    try{
+      suppressNextSnapshot = true;
+      await setDoc(docRef, { payload: JSON.stringify(state) });
+      setStatus('Guardado · ' + new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}));
+    } catch(e){
+      setStatus('Error al guardar (revisa Firebase)');
+    }
+  }, 500);
+}
+
+function saveYourName(){
+  const val = document.getElementById('yourName').value.trim();
+  localStorage.setItem('trc-your-name', val);
+}
+
+function render(){
+  const container = document.getElementById('areasContainer');
+  container.innerHTML = '';
+  state.areas.forEach((area) => {
+    container.appendChild(buildAreaCard(area));
+  });
+}
+
+function buildAreaCard(area){
+  const card = document.createElement('div');
+  card.className = 'area-card';
+
+  const head = document.createElement('div');
+  head.className = 'area-head';
+
+  const titleBlock = document.createElement('div');
+  titleBlock.className = 'area-title-block';
+
+  const nameInput = document.createElement('input');
+  nameInput.className = 'area-name-input';
+  nameInput.value = area.name;
+  nameInput.addEventListener('input', (e) => {
+    area.name = e.target.value;
+    scheduleSave();
+  });
+  titleBlock.appendChild(nameInput);
+
+  const funcLabel = document.createElement('div');
+  funcLabel.className = 'field-label';
+  funcLabel.style.marginTop = '10px';
+  funcLabel.textContent = 'Funciones';
+  titleBlock.appendChild(funcLabel);
+
+  const funcBox = document.createElement('textarea');
+  funcBox.className = 'functions-box';
+  funcBox.value = area.functions;
+  funcBox.addEventListener('input', (e) => {
+    area.functions = e.target.value;
+    scheduleSave();
+  });
+  titleBlock.appendChild(funcBox);
+
+  head.appendChild(titleBlock);
+
+  const removeAreaBtn = document.createElement('button');
+  removeAreaBtn.className = 'remove-area-btn';
+  removeAreaBtn.textContent = '✕ Eliminar área';
+  removeAreaBtn.addEventListener('click', () => {
+    if(confirm('¿Eliminar el área "' + area.name + '" y todos sus candidatos propuestos?')){
+      state.areas = state.areas.filter(a => a.id !== area.id);
+      render();
+      scheduleSave();
+    }
+  });
+  head.appendChild(removeAreaBtn);
+
+  card.appendChild(head);
+
+  const body = document.createElement('div');
+  body.className = 'area-body';
+
+  const candLabel = document.createElement('div');
+  candLabel.className = 'field-label';
+  candLabel.textContent = 'Candidatos propuestos';
+  body.appendChild(candLabel);
+
+  const candSection = document.createElement('div');
+  candSection.className = 'candidates-section';
+
+  if(area.candidates.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'empty-candidates';
+    empty.textContent = 'Aún no hay candidatos propuestos para esta área.';
+    candSection.appendChild(empty);
+  }
+
+  area.candidates.forEach((cand) => {
+    candSection.appendChild(buildCandidateRow(area, cand));
+  });
+
+  body.appendChild(candSection);
+
+  const addCandBtn = document.createElement('button');
+  addCandBtn.className = 'add-candidate-btn';
+  addCandBtn.textContent = '+ Proponer candidato';
+  addCandBtn.addEventListener('click', () => {
+    const yourName = document.getElementById('yourName').value.trim();
+    const newCand = { id: uid('cand'), name: '', tipo: 'Junta Directiva', notas: '', proposedBy: yourName || '' };
+    area.candidates.push(newCand);
+    render();
+    scheduleSave();
+  });
+  body.appendChild(addCandBtn);
+
+  card.appendChild(body);
+  return card;
+}
+
+function buildCandidateRow(area, cand){
+  const wrapper = document.createElement('div');
+
+  if(cand.proposedBy){
+    const pb = document.createElement('div');
+    pb.className = 'proposed-by';
+    pb.textContent = 'Propuesto por ' + cand.proposedBy;
+    wrapper.appendChild(pb);
+  }
+
+  const row = document.createElement('div');
+  row.className = 'candidate-row';
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.placeholder = 'Nombre del candidato';
+  nameInput.value = cand.name;
+  nameInput.addEventListener('input', (e) => {
+    cand.name = e.target.value;
+    scheduleSave();
+  });
+  row.appendChild(nameInput);
+
+  const select = document.createElement('select');
+  select.setAttribute('data-tipo', cand.tipo);
+  ['Junta Directiva', 'Grupo de Trabajo'].forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    if(opt === cand.tipo) o.selected = true;
+    select.appendChild(o);
+  });
+  select.addEventListener('change', (e) => {
+    cand.tipo = e.target.value;
+    select.setAttribute('data-tipo', cand.tipo);
+    scheduleSave();
+  });
+  row.appendChild(select);
+
+  const notesInput = document.createElement('input');
+  notesInput.type = 'text';
+  notesInput.placeholder = 'Notas (perfil, disponibilidad...)';
+  notesInput.value = cand.notas;
+  notesInput.addEventListener('input', (e) => {
+    cand.notas = e.target.value;
+    scheduleSave();
+  });
+  row.appendChild(notesInput);
+
+  const removeBtn = document.createElement('button');
+  removeBtn.className = 'remove-candidate-btn';
+  removeBtn.textContent = '✕';
+  removeBtn.title = 'Eliminar candidato';
+  removeBtn.addEventListener('click', () => {
+    area.candidates = area.candidates.filter(c => c.id !== cand.id);
+    render();
+    scheduleSave();
+  });
+  row.appendChild(removeBtn);
+
+  wrapper.appendChild(row);
+  return wrapper;
+}
+
+document.getElementById('addAreaBtn').addEventListener('click', () => {
+  const newArea = {
+    id: uid('area'),
+    name: (state.areas.length + 1) + '. Nueva área',
+    functions: '',
+    candidates: []
+  };
+  state.areas.push(newArea);
+  render();
+  scheduleSave();
+});
+
+document.getElementById('yourName').addEventListener('input', saveYourName);
+
+loadState();
+</script>
+
+</body>
+</html>
